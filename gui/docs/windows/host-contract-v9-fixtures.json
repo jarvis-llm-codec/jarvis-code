@@ -1,0 +1,413 @@
+{
+  "contractVersion": 9,
+  "windowsHost": {
+    "shell": "WinUI 3",
+    "webView": "WebView2",
+    "bridge": "CoreWebView2.WebMessageReceived",
+    "runtimeTransport": "jarvis --mode rpc over stdio JSONL"
+  },
+  "hostReady": {
+    "type": "host.ready",
+    "contractVersion": 9,
+    "platform": "windows"
+  },
+  "authority": {
+    "ids": "native-owned",
+    "paths": "native-canonicalized",
+    "bridge": "WebView2 postMessage bridge"
+  },
+  "pathRisks": [
+    "drive-letter canonicalization and case-insensitive matching",
+    "UNC path normalization and share availability",
+    "junction and symlink containment inside the selected project boundary",
+    "long-path handling and MAX_PATH fallback behavior"
+  ],
+  "nativeConformanceRequired": [
+    "reject paths outside the native-selected project",
+    "normalize drive-letter case before containment checks",
+    "reject or explicitly allowlist UNC roots",
+    "reject traversal and junction or symlink escapes",
+    "support long paths without weakening containment",
+    "terminate the Jarvis process tree with a Windows Job Object"
+  ],
+  "commands": [
+    {
+      "id": "win-cmd-project-select",
+      "contractVersion": 9,
+      "type": "project.select",
+      "projectId": "project-win-1"
+    },
+    {
+      "id": "win-cmd-runtime-start",
+      "contractVersion": 9,
+      "type": "runtime.start",
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1"
+    },
+    {
+      "id": "win-cmd-runtime-follow-up",
+      "contractVersion": 9,
+      "type": "runtime.prompt",
+      "text": "Summarize the result",
+      "delivery": "followUp"
+    },
+    {
+      "id": "win-cmd-runtime-steer",
+      "contractVersion": 9,
+      "type": "runtime.prompt",
+      "text": "Prioritize the failing test",
+      "delivery": "steer"
+    },
+    {
+      "id": "win-cmd-settings-refresh",
+      "contractVersion": 9,
+      "type": "runtime.settings.refresh",
+      "projectId": "project-win-1",
+      "threadId": "thread-win-1"
+    },
+    {
+      "id": "win-cmd-settings-model",
+      "contractVersion": 9,
+      "type": "runtime.settings.setModel",
+      "projectId": "project-win-1",
+      "threadId": "thread-win-1",
+      "provider": "anthropic",
+      "modelId": "claude-opus-4-1"
+    },
+    {
+      "id": "win-cmd-settings-effort",
+      "contractVersion": 9,
+      "type": "runtime.settings.setThinkingLevel",
+      "projectId": "project-win-1",
+      "threadId": "thread-win-1",
+      "level": "high"
+    },
+    {
+      "id": "win-cmd-export-log",
+      "contractVersion": 9,
+      "type": "runtime.exportLog",
+      "projectId": "project-win-1",
+      "threadId": "thread-win-1"
+    },
+    {
+      "id": "win-cmd-policy",
+      "contractVersion": 9,
+      "type": "thread.setApprovalPolicy",
+      "projectId": "project-win-1",
+      "threadId": "thread-win-1",
+      "policy": "auto"
+    },
+    {
+      "id": "win-cmd-review-refresh",
+      "contractVersion": 9,
+      "type": "review.refresh",
+      "projectId": "project-win-1"
+    },
+    {
+      "id": "win-cmd-review-revert",
+      "contractVersion": 9,
+      "type": "review.revert",
+      "projectId": "project-win-1",
+      "path": "src/App.tsx"
+    },
+    {
+      "id": "win-cmd-artifact-refresh",
+      "contractVersion": 9,
+      "type": "artifact.refresh",
+      "projectId": "project-win-1"
+    },
+    {
+      "id": "win-cmd-artifact-load",
+      "contractVersion": 9,
+      "type": "artifact.load",
+      "projectId": "project-win-1",
+      "artifactId": "artifact-win-1"
+    },
+    {
+      "id": "win-cmd-artifact-reveal",
+      "contractVersion": 9,
+      "type": "artifact.reveal",
+      "projectId": "project-win-1",
+      "artifactId": "artifact-win-1"
+    },
+    {
+      "id": "win-cmd-artifact-open",
+      "contractVersion": 9,
+      "type": "artifact.open",
+      "projectId": "project-win-1",
+      "artifactId": "artifact-win-1"
+    },
+    {
+      "id": "win-cmd-orchestration-refresh",
+      "contractVersion": 9,
+      "type": "orchestration.refresh",
+      "projectId": "project-win-1",
+      "threadId": "thread-win-1"
+    },
+    {
+      "id": "win-cmd-inspector-open-external",
+      "contractVersion": 9,
+      "type": "inspector.openExternal",
+      "url": "https://learn.microsoft.com/windows/apps/windows-app-sdk/"
+    },
+    {
+      "id": "win-cmd-runtime-respond",
+      "contractVersion": 9,
+      "type": "runtime.respondToExtension",
+      "requestId": "ext-win-1",
+      "response": {
+        "kind": "confirm",
+        "confirmed": false
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "host.ready",
+      "contractVersion": 9,
+      "platform": "windows"
+    },
+    {
+      "type": "host.ack",
+      "commandId": "win-cmd-project-select"
+    },
+    {
+      "type": "workspace.snapshot",
+      "projects": [
+        {
+          "id": "project-win-1",
+          "path": "C:\\jarvis_workspace\\demo",
+          "name": "demo",
+          "available": true,
+          "lastOpenedAt": 1720000000000
+        }
+      ],
+      "threads": [
+        {
+          "id": "thread-win-1",
+          "projectId": "project-win-1",
+          "title": "Windows host fixture",
+          "sessionId": "session-win-1",
+          "sessionPath": "C:\\Users\\Andrew\\.jarvis-code\\sessions\\session-win-1.jsonl",
+          "approvalPolicy": "manual",
+          "status": "idle",
+          "recovery": {
+            "state": "interrupted",
+            "reason": "app-terminated",
+            "updatedAt": 1720000000050
+          },
+          "createdAt": 1720000000000,
+          "updatedAt": 1720000000100
+        }
+      ],
+      "selectedProjectId": "project-win-1",
+      "selectedThreadId": "thread-win-1"
+    },
+    {
+      "type": "review.snapshot",
+      "projectId": "project-win-1",
+      "generatedAt": 1720000000200,
+      "files": [
+        {
+          "id": "review-file-win-1",
+          "path": "src/App.tsx",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "binary": false,
+          "truncated": false,
+          "hunks": [
+            {
+              "header": "@@ -1,2 +1,3 @@",
+              "oldStart": 1,
+              "oldLines": 2,
+              "newStart": 1,
+              "newLines": 3,
+              "lines": [
+                {
+                  "kind": "context",
+                  "oldLine": 1,
+                  "newLine": 1,
+                  "content": "import React from 'react';"
+                },
+                {
+                  "kind": "deletion",
+                  "oldLine": 2,
+                  "newLine": null,
+                  "content": "const legacy = true;"
+                },
+                {
+                  "kind": "addition",
+                  "oldLine": null,
+                  "newLine": 2,
+                  "content": "const hostContractVersion = 9;"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "artifact.snapshot",
+      "projectId": "project-win-1",
+      "generatedAt": 1720000000300,
+      "artifacts": [
+        {
+          "id": "artifact-win-1",
+          "path": "reports/summary.md",
+          "kind": "text",
+          "mimeType": "text/markdown",
+          "byteSize": 128
+        }
+      ]
+    },
+    {
+      "type": "artifact.preview",
+      "projectId": "project-win-1",
+      "artifactId": "artifact-win-1",
+      "kind": "text",
+      "mimeType": "text/markdown",
+      "byteSize": 128,
+      "truncated": false,
+      "text": "# Windows Summary"
+    },
+    {
+      "type": "orchestration.snapshot",
+      "projectId": "project-win-1",
+      "threadId": "thread-win-1",
+      "generatedAt": 1720000000400,
+      "worktrees": [
+        {
+          "id": "wt-win-selected",
+          "path": "C:\\jarvis_workspace\\demo",
+          "displayName": "demo",
+          "head": "0123456789abcdef0123456789abcdef01234567",
+          "branch": "main",
+          "isDetached": false,
+          "isBare": false,
+          "isCurrentProject": true,
+          "runtimeOwnership": "selected",
+          "runtimeThreadId": "thread-win-1",
+          "lockedReason": null,
+          "prunableReason": null
+        },
+        {
+          "id": "wt-win-sibling",
+          "path": "\\\\server\\share\\demo-sibling",
+          "displayName": "demo-sibling",
+          "head": "89abcdef0123456789abcdef0123456789abcdef",
+          "branch": "feature/windows-winui-migration",
+          "isDetached": false,
+          "isBare": false,
+          "isCurrentProject": false,
+          "runtimeOwnership": "none",
+          "runtimeThreadId": null,
+          "lockedReason": "outside-selected-project-boundary",
+          "prunableReason": "eligible-after-archive"
+        }
+      ]
+    },
+    {
+      "type": "runtime.status",
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1",
+      "status": "ready",
+      "detail": "WebView2 bridge ready"
+    },
+    {
+      "type": "runtime.settings",
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1",
+      "currentModel": {
+        "provider": "anthropic",
+        "id": "claude-opus-4-1",
+        "name": "Claude Opus",
+        "reasoning": true
+      },
+      "thinkingLevel": "high",
+      "availableModels": [
+        {
+          "provider": "anthropic",
+          "id": "claude-opus-4-1",
+          "name": "Claude Opus",
+          "reasoning": true,
+          "supportedThinkingLevels": [
+            "off",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "provider": "openai",
+          "id": "gpt-5.5",
+          "name": "GPT-5.5",
+          "reasoning": true,
+          "supportedThinkingLevels": [
+            "off",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "runtime.event",
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1",
+      "event": {
+        "type": "message_update",
+        "assistantMessageEvent": {
+          "type": "delta",
+          "delta": "Windows bridge ready"
+        }
+      }
+    },
+    {
+      "type": "runtime.event",
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1",
+      "event": {
+        "type": "queue_update",
+        "steering": [
+          "Prioritize the failing test"
+        ],
+        "followUp": [
+          "Summarize the result"
+        ]
+      }
+    },
+    {
+      "type": "runtime.stderr",
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1",
+      "line": "stderr: WebView2 runtime missing"
+    },
+    {
+      "type": "runtime.exit",
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1",
+      "code": 0,
+      "expected": true
+    },
+    {
+      "type": "host.error",
+      "commandId": "win-cmd-artifact-open",
+      "code": "windows-only-gate",
+      "message": "MSIX signing requires Windows certificate tooling",
+      "recoverable": false,
+      "projectPath": "C:\\jarvis_workspace\\demo",
+      "threadId": "thread-win-1"
+    }
+  ],
+  "windowsOnlyVerification": [
+    "dotnet build windows/JarvisCode.WindowsHost.sln -c Release",
+    "windows/scripts/Verify-WebView2Runtime.ps1",
+    "windows/scripts/Verify-JarvisRuntime.ps1",
+    "windows/scripts/Package-MSIX.ps1 -Configuration Release",
+    "windows/scripts/Verify-MSIXSignature.ps1"
+  ]
+}

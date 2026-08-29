@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-13T15:15:00+09:00",
+  "title": "Design System: Jarvis Code Desktop",
+  "extensions": {
+    "colorMeta": {
+      "jarvis-orange": { "role": "primary", "displayName": "Jarvis Signal", "canonical": "#ff6b35", "tonalRamp": ["#2c140b", "#54200e", "#7c2f15", "#aa4220", "#d85429", "#ff6b35", "#ff9a78", "#ffd7c9"] },
+      "canvas": { "role": "neutral", "displayName": "Near-Black Canvas", "canonical": "#0f1113", "tonalRamp": ["#0f1113", "#15181c", "#1b1f24", "#232830", "#30363d", "#69717d", "#a2a9b3", "#f3f4f6"] },
+      "info": { "role": "secondary", "displayName": "Runtime Blue", "canonical": "#5d9cf6", "tonalRamp": ["#101c30", "#193055", "#23477e", "#315fa8", "#447bd0", "#5d9cf6", "#91bdf9", "#d9e9ff"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Thread and artifact titles." },
+      "body": { "displayName": "Body", "purpose": "Conversation and explanatory copy." },
+      "mono": { "displayName": "Machine Material", "purpose": "Commands, paths, IDs, and runtime payloads only." }
+    },
+    "shadows": [
+      { "name": "overlay", "value": "0 18px 48px rgba(0, 0, 0, 0.34)", "purpose": "Temporary dialogs, menus, and command palette only." }
+    ],
+    "motion": [
+      { "name": "state", "value": "140ms cubic-bezier(0.2, 0, 0, 1)", "purpose": "Hover, focus, status, and compact disclosure changes." },
+      { "name": "sheet", "value": "220ms cubic-bezier(0.2, 0, 0, 1)", "purpose": "Contextual inspector and narrow-layout navigation sheets." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "840px" },
+      { "name": "inspector", "value": "1180px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single current action in an action group.",
+      "html": "<button class=\"ds-btn-primary\">Send task</button>",
+      "css": ".ds-btn-primary { height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: #ff6b35; color: #0f1113; font: 600 12px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; transition: background 140ms cubic-bezier(.2,0,0,1); } .ds-btn-primary:hover { background: #ff8054; } .ds-btn-primary:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A reversible secondary action.",
+      "html": "<button class=\"ds-btn-secondary\">Inspect</button>",
+      "css": ".ds-btn-secondary { height: 32px; padding: 0 12px; border: 1px solid #30363d; border-radius: 6px; background: #232830; color: #f3f4f6; font: 600 12px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; transition: background 140ms cubic-bezier(.2,0,0,1); } .ds-btn-secondary:hover { background: #30363d; } .ds-btn-secondary:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Task Composer",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A multiline task field with explicit project context.",
+      "html": "<label class=\"ds-composer-label\">Task<textarea class=\"ds-composer\" placeholder=\"Ask Jarvis to change this project…\"></textarea></label>",
+      "css": ".ds-composer-label { display: grid; gap: 8px; color: #a2a9b3; font: 600 12px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-composer { min-height: 72px; padding: 10px 12px; resize: vertical; border: 1px solid #30363d; border-radius: 8px; background: #1b1f24; color: #f3f4f6; font: 400 14px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-composer:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; border-color: #8ab4ff; }"
+    },
+    {
+      "name": "Active Project Row",
+      "kind": "nav",
+      "refersTo": "timeline-event",
+      "description": "Persistent project scope with a single active marker.",
+      "html": "<button class=\"ds-project-row\"><span class=\"ds-project-mark\"></span><span>Jarvis Desktop</span></button>",
+      "css": ".ds-project-row { width: 100%; min-height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 0; border: 0; border-radius: 6px; background: #232830; color: #f3f4f6; font: 600 13px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-align: left; } .ds-project-mark { width: 2px; height: 18px; border-radius: 2px; background: #ff6b35; } .ds-project-row:hover { background: #30363d; } .ds-project-row:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tool Event",
+      "kind": "custom",
+      "refersTo": "timeline-event",
+      "description": "An attributable tool action with persistent state.",
+      "html": "<article class=\"ds-tool\"><span class=\"ds-tool-dot\"></span><div><strong>read</strong><p>Inspecting runtime contracts</p></div><code>1.2s</code></article>",
+      "css": ".ds-tool { display: grid; grid-template-columns: 8px 1fr auto; align-items: start; gap: 10px; padding: 12px; border: 1px solid #30363d; border-radius: 8px; background: #1b1f24; color: #f3f4f6; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-tool-dot { width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: #49b675; } .ds-tool strong { font-weight: 600; } .ds-tool p { margin: 2px 0 0; color: #a2a9b3; } .ds-tool code { color: #69717d; font: 400 11px/1.5 SFMono-Regular, Consolas, monospace; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Control Room",
+    "overview": "Jarvis is a focused working surface, not a spectacle. The active task owns the visual center; project scope and runtime state stay legible at the edges, while technical detail appears exactly where it becomes useful. Dark graphite surfaces reduce glare during long sessions and the rare orange accent marks the one current action or active locus of work.",
+    "keyCharacteristics": ["Native frame with a restrained, platform-aware dark surface.", "One orange voice for current selection, primary action, and active work.", "Compact structured timeline with attributable tools, errors, and results.", "Progressive disclosure for inspection rather than persistent chrome.", "Familiar controls, visible focus, and state-driven motion only."],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Jarvis orange must remain under roughly ten percent of a screen; if multiple unrelated elements glow orange, hierarchy has failed.", "section": "colors" },
+      { "name": "The Machine Material Rule", "body": "Use monospace only for content that originated as code, a command, a path, an identifier, or a runtime payload.", "section": "typography" },
+      { "name": "The Flat Until Temporary Rule", "body": "Persistent layout receives no shadow. If a sidebar, timeline event, or composer looks detached from the canvas, remove the elevation.", "section": "elevation" }
+    ],
+    "dos": ["Do keep the default surface to sidebar, timeline, and sticky composer.", "Do use Astryx accessible primitives behind Jarvis wrappers and pin the beta dependency exactly.", "Do keep the active project and runtime condition visible before a prompt is sent."],
+    "donts": ["Don't build a generic IDE clone.", "Don't build a generic AI chat wrapper.", "Don't build a permanent expert cockpit.", "Don't render fake runtime surfaces.", "Don't reproduce Electron-like visual bulk or decorative motion."]
+  }
+}

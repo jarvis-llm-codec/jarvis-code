@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.build/
+.DS_Store
+*.log
+coverage/
+.worktrees/
+.impeccable/live/
+.JARVIS.md.lock
+artifacts/
+.idea/
+.jarvis-map/
+.superpowers/
+.omx/
+macos/Sources/JarvisCodeApp/Resources/renderer/*
+!macos/Sources/JarvisCodeApp/Resources/renderer/.gitkeep

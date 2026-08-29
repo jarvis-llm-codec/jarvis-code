@@ -1,0 +1,57 @@
+{
+  "name": "jarvis-code-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/inline-renderer-bundle.mjs && bash scripts/verify-renderer-bundle.sh",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:capability-matrix": "node --test scripts/generate-capability-matrix.node-test.mjs",
+    "generate:capability-matrix": "node scripts/generate-capability-matrix.mjs --rpc-source \"$JARVIS_RPC_SOURCE\" --host-contract src/contracts/host-contract.ts --runtime-supervisor macos/Sources/JarvisCodeApp/RuntimeSupervisor.swift --output docs/capabilities/cli-rpc-to-gui.json",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "eslint . --max-warnings=0",
+    "capture:ui-states": "node scripts/capture-ui-states.mjs",
+    "check": "npm run test && npm run test:capability-matrix && npm run typecheck && npm run lint && npm run build && npm run macos:test && npm run macos:build",
+    "macos:test": "bash scripts/verify-native-contracts.sh",
+    "macos:build": "swift build --package-path macos",
+    "macos:package": "bash scripts/build-macos-app.sh",
+    "macos:verify-bundle": "bash scripts/verify-macos-bundle.sh",
+    "macos:release": "bash scripts/release-macos.sh",
+    "macos:release:adhoc": "bash scripts/release-macos-adhoc.sh",
+    "report:pdf": "python3 scripts/generate-project-status-pdf.py"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.1.4",
+    "@astryxdesign/theme-neutral": "0.1.4",
+    "@stylexjs/stylex": "0.18.3",
+    "lucide-react": "1.18.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.31.0",
+    "@testing-library/jest-dom": "6.6.4",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "24.0.15",
+    "@types/react": "19.1.9",
+    "@types/react-dom": "19.1.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "eslint": "9.31.0",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "eslint-plugin-react-refresh": "0.4.20",
+    "globals": "16.3.0",
+    "jsdom": "26.1.0",
+    "playwright": "^1.62.1",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.38.0",
+    "vite": "^6.4.3",
+    "vitest": "^3.2.7"
+  },
+  "license": "Apache-2.0"
+}

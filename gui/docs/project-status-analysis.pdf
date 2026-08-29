@@ -1,0 +1,542 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 4997 >>
+stream
+q
+BT
+/F1 11 Tf
+1 0 0 1 54 742.0 Tm
+(JARVIS CODE DESKTOP - PROJECT STATUS ANALYSIS) Tj
+/F1 9 Tf
+1 0 0 1 54 717.0 Tm
+(Generated 2026-07-22 from branch main at commit 712cb3e. This report is an agent-oriented) Tj
+/F1 9 Tf
+1 0 0 1 54 704.0 Tm
+(snapshot of implementation, architecture, safety boundaries, verification, and next work.) Tj
+/F1 11 Tf
+1 0 0 1 54 691.0 Tm
+(1. EXECUTIVE SUMMARY) Tj
+/F1 9 Tf
+1 0 0 1 54 666.0 Tm
+(Jarvis Code Desktop is a macOS-first native control and review surface over the existing local) Tj
+/F1 9 Tf
+1 0 0 1 54 653.0 Tm
+(Jarvis Code runtime. The product currently has 41/55 roadmap items complete \(74.5%\). The macOS) Tj
+/F1 9 Tf
+1 0 0 1 54 640.0 Tm
+(vertical slice, persistence, Git review, artifact preview, approvals, model/effort controls,) Tj
+/F1 9 Tf
+1 0 0 1 54 627.0 Tm
+(worktree visibility, busy prompt delivery, checkpoint recovery, and structured log export are) Tj
+/F1 9 Tf
+1 0 0 1 54 614.0 Tm
+(implemented locally.) Tj
+/F1 9 Tf
+1 0 0 1 54 601.0 Tm
+(- Current main: 712cb3e. Host Contract: v10.) Tj
+/F1 9 Tf
+1 0 0 1 54 588.0 Tm
+(- CLI RPC coverage: 27/29 direct \(93.1%\); 2 planned; 0 unavailable.) Tj
+/F1 9 Tf
+1 0 0 1 54 575.0 Tm
+(- Current main includes retry, session stats, HTML export, fork/clone, last-assistant-text,) Tj
+/F1 9 Tf
+1 0 0 1 54 562.0 Tm
+(command-catalog, and cycle-model capability slices; the full integration gate is green.) Tj
+/F1 9 Tf
+1 0 0 1 54 549.0 Tm
+(- The release boundary is a local, ad-hoc signed macOS test bundle; it is not yet a public) Tj
+/F1 9 Tf
+1 0 0 1 54 536.0 Tm
+(production release.) Tj
+/F1 9 Tf
+1 0 0 1 54 523.0 Tm
+(- Windows is a sibling host project: WinUI 3 + C#/.NET + WebView2, reusing the React) Tj
+/F1 9 Tf
+1 0 0 1 54 510.0 Tm
+(renderer, versioned Host Contract, and runtime model. It is not an automatic macOS port.) Tj
+/F1 11 Tf
+1 0 0 1 54 497.0 Tm
+(2. PRODUCT PURPOSE AND UX CONTRACT) Tj
+/F1 9 Tf
+1 0 0 1 54 472.0 Tm
+(The desktop app makes project scope, model/runtime state, streamed work, tool activity,) Tj
+/F1 9 Tf
+1 0 0 1 54 459.0 Tm
+(results, and durable memory visible without creating a second agent engine. The primary loop) Tj
+/F1 9 Tf
+1 0 0 1 54 446.0 Tm
+(is project -> prompt -> progress -> result -> review/continue.) Tj
+/F1 9 Tf
+1 0 0 1 54 433.0 Tm
+(- Product personality: focused, inspectable, trustworthy; calm under load and technically) Tj
+/F1 9 Tf
+1 0 0 1 54 420.0 Tm
+(exact.) Tj
+/F1 9 Tf
+1 0 0 1 54 407.0 Tm
+(- Design direction: quiet control room; graphite surfaces, restrained Jarvis orange,) Tj
+/F1 9 Tf
+1 0 0 1 54 394.0 Tm
+(contextual inspector, timeline-first flow, and progressive disclosure.) Tj
+/F1 9 Tf
+1 0 0 1 54 381.0 Tm
+(- Explicit anti-goals: generic IDE clone, generic AI chat wrapper, permanent expert) Tj
+/F1 9 Tf
+1 0 0 1 54 368.0 Tm
+(cockpit, fake runtime surfaces, Electron-like bulk, glossy glass, gradients, and decorative) Tj
+/F1 9 Tf
+1 0 0 1 54 355.0 Tm
+(motion.) Tj
+/F1 9 Tf
+1 0 0 1 54 342.0 Tm
+(- Accessibility target: WCAG 2.2 AA, keyboard-complete primary loop, 200% zoom, visible) Tj
+/F1 9 Tf
+1 0 0 1 54 329.0 Tm
+(focus, semantic status announcements, reduced motion, and no color-only state.) Tj
+/F1 11 Tf
+1 0 0 1 54 316.0 Tm
+(3. CURRENT IMPLEMENTATION) Tj
+/F1 9 Tf
+1 0 0 1 54 291.0 Tm
+(Renderer: React 19 + TypeScript + Vite + Astryx through the local design-system wrapper. The) Tj
+/F1 9 Tf
+1 0 0 1 54 278.0 Tm
+(application shell includes project/thread navigation, task timeline, sticky composer,) Tj
+/F1 9 Tf
+1 0 0 1 54 265.0 Tm
+(contextual inspector, review, artifact, worktree, session settings, runtime diagnostics, and) Tj
+/F1 9 Tf
+1 0 0 1 54 252.0 Tm
+(preview bridge.) Tj
+/F1 9 Tf
+1 0 0 1 54 239.0 Tm
+(- Runtime: supervised jarvis --mode rpc subprocess using newline-delimited JSON, ordered) Tj
+/F1 9 Tf
+1 0 0 1 54 226.0 Tm
+(session bootstrap, streaming events, prompt/abort, extension responses, model/effort) Tj
+/F1 9 Tf
+1 0 0 1 54 213.0 Tm
+(mutations, queue delivery, recovery, and log export.) Tj
+/F1 9 Tf
+1 0 0 1 54 200.0 Tm
+(- Native macOS host: AppKit + WKWebView, native project picker, security-scoped bookmarks,) Tj
+/F1 9 Tf
+1 0 0 1 54 187.0 Tm
+(WorkspaceStore, RuntimeSupervisor, GitReviewService, ArtifactPreviewService, and read-only) Tj
+/F1 9 Tf
+1 0 0 1 54 174.0 Tm
+(GitWorktreeService.) Tj
+/F1 9 Tf
+1 0 0 1 54 161.0 Tm
+(- Safety: native ownership of filesystem paths, project/thread relationships, process) Tj
+/F1 9 Tf
+1 0 0 1 54 148.0 Tm
+(lifecycle, Git operations, artifact IDs, approvals, and runtime settings. Renderer commands) Tj
+/F1 9 Tf
+1 0 0 1 54 135.0 Tm
+(carry IDs and validated contract payloads.) Tj
+/F1 9 Tf
+1 0 0 1 54 122.0 Tm
+(- Quality: reducer, queue, settings, review, artifact, worktree, bridge, session,) Tj
+/F1 9 Tf
+1 0 0 1 54 109.0 Tm
+(validator, and application interaction tests plus native contract probes.) Tj
+/F1 9 Tf
+1 0 0 1 54 96.0 Tm
+(Repository scale at report time: 49 TypeScript/TSX files under src, 20 Swift files under) Tj
+ET
+Q
+BT
+/F1 8 Tf
+1 0 0 1 54 30 Tm
+(Jarvis Code Desktop - page 1/4) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 4857 >>
+stream
+q
+BT
+/F1 9 Tf
+1 0 0 1 54 742.0 Tm
+(macos, 22 renderer test files, and 24 Markdown files under docs.) Tj
+/F1 11 Tf
+1 0 0 1 54 729.0 Tm
+(4. ARCHITECTURE AND TRUST BOUNDARY) Tj
+/F1 9 Tf
+1 0 0 1 54 704.0 Tm
+(The renderer is a replaceable client of a versioned native Host Contract. Every command and) Tj
+/F1 9 Tf
+1 0 0 1 54 691.0 Tm
+(event is scoped by contractVersion; the current renderer source of truth is) Tj
+/F1 9 Tf
+1 0 0 1 54 678.0 Tm
+(src/contracts/host-contract.ts and the native counterpart is) Tj
+/F1 9 Tf
+1 0 0 1 54 665.0 Tm
+(macos/Sources/JarvisCodeApp/HostContracts.swift.) Tj
+/F1 9 Tf
+1 0 0 1 54 652.0 Tm
+(- Native host selects and authorizes the project/thread; the renderer never supplies) Tj
+/F1 9 Tf
+1 0 0 1 54 639.0 Tm
+(arbitrary filesystem authority or process commands.) Tj
+/F1 9 Tf
+1 0 0 1 54 626.0 Tm
+(- Runtime events preserve launch-time projectPath and opaque threadId so late events cannot) Tj
+/F1 9 Tf
+1 0 0 1 54 613.0 Tm
+(contaminate another selection.) Tj
+/F1 9 Tf
+1 0 0 1 54 600.0 Tm
+(- Git review invokes /usr/bin/git with argument arrays, selected-root containment, bounded) Tj
+/F1 9 Tf
+1 0 0 1 54 587.0 Tm
+(output, NUL parsing, full-state fingerprints, and exact-path native Revert.) Tj
+/F1 9 Tf
+1 0 0 1 54 574.0 Tm
+(- Artifact preview derives from the selected Git snapshot, uses opaque IDs, revalidates) Tj
+/F1 9 Tf
+1 0 0 1 54 561.0 Tm
+(freshness, bounds payloads, rejects traversal/symlinks, escapes text, and keeps) Tj
+/F1 9 Tf
+1 0 0 1 54 548.0 Tm
+(PDF/unsupported content metadata-only.) Tj
+/F1 9 Tf
+1 0 0 1 54 535.0 Tm
+(- Approval policy is native and thread-scoped: Manual forwards, Auto approves confirm only,) Tj
+/F1 9 Tf
+1 0 0 1 54 522.0 Tm
+(Skip safely declines/cancels; automatic decisions remain auditable.) Tj
+/F1 9 Tf
+1 0 0 1 54 509.0 Tm
+(- Runtime settings are current-session capabilities, not duplicated app preferences;) Tj
+/F1 9 Tf
+1 0 0 1 54 496.0 Tm
+(mutation acknowledgement follows authoritative refresh.) Tj
+/F1 11 Tf
+1 0 0 1 54 483.0 Tm
+(5. CAPABILITY MATRIX) Tj
+/F1 9 Tf
+1 0 0 1 54 458.0 Tm
+(The checked-in matrix is generated evidence from the exact RPC source, Host Contract, and) Tj
+/F1 9 Tf
+1 0 0 1 54 445.0 Tm
+(RuntimeSupervisor inputs. It contains 29 RPC commands and Host Contract v10.) Tj
+/F1 9 Tf
+1 0 0 1 54 432.0 Tm
+(- Direct: prompt, steer, follow_up, abort, new_session, get_state, set_model, cycle_model,) Tj
+/F1 9 Tf
+1 0 0 1 54 419.0 Tm
+(get_available_models, set_thinking_level, cycle_thinking_level, set_steering_mode, compact,) Tj
+/F1 9 Tf
+1 0 0 1 54 406.0 Tm
+(set_auto_retry, abort_retry, bash, abort_bash, get_session_stats, export_html,) Tj
+/F1 9 Tf
+1 0 0 1 54 393.0 Tm
+(switch_session, fork, clone, get_fork_messages, get_last_assistant_text, set_session_name,) Tj
+/F1 9 Tf
+1 0 0 1 54 380.0 Tm
+(get_messages, get_commands.) Tj
+/F1 9 Tf
+1 0 0 1 54 367.0 Tm
+(- Planned: set_follow_up_mode, set_auto_compaction.) Tj
+/F1 9 Tf
+1 0 0 1 54 354.0 Tm
+(Interpretation: direct means a concrete host command and native runtime write exist; planned) Tj
+/F1 9 Tf
+1 0 0 1 54 341.0 Tm
+(means the runtime command exists but no direct GUI control is implemented. The matrix is) Tj
+/F1 9 Tf
+1 0 0 1 54 328.0 Tm
+(evidence, not a replacement for the roadmap.) Tj
+/F1 11 Tf
+1 0 0 1 54 315.0 Tm
+(6. ROADMAP STATE) Tj
+/F1 9 Tf
+1 0 0 1 54 290.0 Tm
+(- Milestones 0-3: complete and locally verifiable.) Tj
+/F1 9 Tf
+1 0 0 1 54 277.0 Tm
+(- Milestone 4: partial; current artifact preview works, but runtime-derived) Tj
+/F1 9 Tf
+1 0 0 1 54 264.0 Tm
+(provenance/history and active HTML/SVG sandbox remain.) Tj
+/F1 9 Tf
+1 0 0 1 54 251.0 Tm
+(- Milestone 5: core control/orchestration slices are implemented and locally verifiable;) Tj
+/F1 9 Tf
+1 0 0 1 54 238.0 Tm
+(simultaneous runtimes and worktree lifecycle remain deferred.) Tj
+/F1 9 Tf
+1 0 0 1 54 225.0 Tm
+(- Milestone 6: not started; Developer ID, notarization, distribution, updates/rollback,) Tj
+/F1 9 Tf
+1 0 0 1 54 212.0 Tm
+(accessibility audit, performance, privacy copy remain.) Tj
+/F1 9 Tf
+1 0 0 1 54 199.0 Tm
+(- Milestone 7: direction and macOS-verifiable fixtures exist; Windows solution, bridge,) Tj
+/F1 9 Tf
+1 0 0 1 54 186.0 Tm
+(native services, WebView2/MSIX/signing, and parity measurements remain.) Tj
+/F1 9 Tf
+1 0 0 1 54 173.0 Tm
+(- Deferred: cloud execution, mobile supervisory client, plugin marketplace, scheduled) Tj
+/F1 9 Tf
+1 0 0 1 54 160.0 Tm
+(automations, and multi-window workspace.) Tj
+/F1 11 Tf
+1 0 0 1 54 147.0 Tm
+(7. VERIFIED EVIDENCE) Tj
+/F1 9 Tf
+1 0 0 1 54 122.0 Tm
+(- Main gate on 2026-07-22 after cycle-thinking-level and steering-mode integration: npm run) Tj
+/F1 9 Tf
+1 0 0 1 54 109.0 Tm
+(check passed with Vitest 156/156, capability matrix 6/6, typecheck, ESLint, production) Tj
+/F1 9 Tf
+1 0 0 1 54 96.0 Tm
+(build, native probe, and Swift build.) Tj
+ET
+Q
+BT
+/F1 8 Tf
+1 0 0 1 54 30 Tm
+(Jarvis Code Desktop - page 2/4) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Length 4662 >>
+stream
+q
+BT
+/F1 9 Tf
+1 0 0 1 54 742.0 Tm
+(- Historical packaging gate: npm run macos:package, npm run macos:verify-bundle, and deep) Tj
+/F1 9 Tf
+1 0 0 1 54 729.0 Tm
+(strict codesign verification passed.) Tj
+/F1 9 Tf
+1 0 0 1 54 716.0 Tm
+(- The bundle emits an existing approximately 598 KB chunk-size warning; this is a) Tj
+/F1 9 Tf
+1 0 0 1 54 703.0 Tm
+(performance follow-up, not a failed gate.) Tj
+/F1 9 Tf
+1 0 0 1 54 690.0 Tm
+(- Capability evidence: the generated matrix passed its 6/6 checks and records 27/29 direct) Tj
+/F1 9 Tf
+1 0 0 1 54 677.0 Tm
+(mappings, including get_commands, cycle_model, cycle_thinking_level, and set_steering_mode.) Tj
+/F1 9 Tf
+1 0 0 1 54 664.0 Tm
+(- Windows-only checks are not claimed on macOS: WinUI compilation, WebView2 runtime) Tj
+/F1 9 Tf
+1 0 0 1 54 651.0 Tm
+(behavior, MSIX install, signing, launch, and Windows path semantics require a Windows) Tj
+/F1 9 Tf
+1 0 0 1 54 638.0 Tm
+(machine.) Tj
+/F1 11 Tf
+1 0 0 1 54 625.0 Tm
+(8. RISKS AND NEXT EXECUTION ORDER) Tj
+/F1 9 Tf
+1 0 0 1 54 600.0 Tm
+(- P0: keep the full integration gate green after each capability slice; current main is) Tj
+/F1 9 Tf
+1 0 0 1 54 587.0 Tm
+(verified.) Tj
+/F1 9 Tf
+1 0 0 1 54 574.0 Tm
+(- P1: implement the three remaining CLI settings/control capabilities in isolated) Tj
+/F1 9 Tf
+1 0 0 1 54 561.0 Tm
+(test-first slices.) Tj
+/F1 9 Tf
+1 0 0 1 54 548.0 Tm
+(- P1: define native worker/worktree lifecycle and simultaneous runtime ownership before) Tj
+/F1 9 Tf
+1 0 0 1 54 535.0 Tm
+(adding renderer controls; keep renderer host-backed.) Tj
+/F1 9 Tf
+1 0 0 1 54 522.0 Tm
+(- P1: implement artifact provenance and HTML/SVG preview only behind a native trust) Tj
+/F1 9 Tf
+1 0 0 1 54 509.0 Tm
+(boundary and sandbox policy.) Tj
+/F1 9 Tf
+1 0 0 1 54 496.0 Tm
+(- P2: add PTY/editor/files only as separate contracts with native process/filesystem) Tj
+/F1 9 Tf
+1 0 0 1 54 483.0 Tm
+(authority; do not turn the shell into an IDE clone.) Tj
+/F1 9 Tf
+1 0 0 1 54 470.0 Tm
+(- P2: complete macOS release hardening, then build a Windows WinUI 3/WebView2 sibling host) Tj
+/F1 9 Tf
+1 0 0 1 54 457.0 Tm
+(against the same contract fixtures.) Tj
+/F1 11 Tf
+1 0 0 1 54 444.0 Tm
+(9. AGENT OPERATING RULES) Tj
+/F1 9 Tf
+1 0 0 1 54 419.0 Tm
+(- Read JARVIS.md, ROADMAP.md, docs/architecture.md, and docs/implementation-status.md) Tj
+/F1 9 Tf
+1 0 0 1 54 406.0 Tm
+(before changing architecture or safety boundaries.) Tj
+/F1 9 Tf
+1 0 0 1 54 393.0 Tm
+(- Preserve native authority and versioned contract semantics; never let renderer-composed) Tj
+/F1 9 Tf
+1 0 0 1 54 380.0 Tm
+(paths, shell commands, artifact content, or credentials cross the trust boundary.) Tj
+/F1 9 Tf
+1 0 0 1 54 367.0 Tm
+(- Use isolated feature worktrees for independent slices; integrate serially and verify) Tj
+/F1 9 Tf
+1 0 0 1 54 354.0 Tm
+(after each merge.) Tj
+/F1 9 Tf
+1 0 0 1 54 341.0 Tm
+(- Keep Vitest discovery rooted to src/**/*.test.{ts,tsx}; never collect sibling .worktrees) Tj
+/F1 9 Tf
+1 0 0 1 54 328.0 Tm
+(tests from the repository root.) Tj
+/F1 9 Tf
+1 0 0 1 54 315.0 Tm
+(- For each code slice: test first where behavior changes, focused check, git diff --check,) Tj
+/F1 9 Tf
+1 0 0 1 54 302.0 Tm
+(full npm run check, and package/bundle checks when native/package code changes.) Tj
+/F1 9 Tf
+1 0 0 1 54 289.0 Tm
+(- Do not claim Windows validation from macOS. Record Windows-only prerequisites and the) Tj
+/F1 9 Tf
+1 0 0 1 54 276.0 Tm
+(exact machine-side checks instead.) Tj
+/F1 11 Tf
+1 0 0 1 54 263.0 Tm
+(10. KEY FILE MAP) Tj
+/F1 9 Tf
+1 0 0 1 54 238.0 Tm
+(- Renderer shell: src/app/App.tsx; task state: src/features/task/; bridge:) Tj
+/F1 9 Tf
+1 0 0 1 54 225.0 Tm
+(src/platform/native-bridge.ts; contract: src/contracts/host-contract.ts and validators.ts.) Tj
+/F1 9 Tf
+1 0 0 1 54 212.0 Tm
+(- Native host: macos/Sources/JarvisCodeApp/RuntimeSupervisor.swift,) Tj
+/F1 9 Tf
+1 0 0 1 54 199.0 Tm
+(NativeHostController.swift, HostContracts.swift, WorkspaceStore-related files,) Tj
+/F1 9 Tf
+1 0 0 1 54 186.0 Tm
+(GitReviewService.swift, ArtifactPreviewService.swift.) Tj
+/F1 9 Tf
+1 0 0 1 54 173.0 Tm
+(- Evidence and checks: docs/capabilities/cli-rpc-to-gui.json,) Tj
+/F1 9 Tf
+1 0 0 1 54 160.0 Tm
+(scripts/generate-capability-matrix.mjs, scripts/verify-native-contracts.sh,) Tj
+/F1 9 Tf
+1 0 0 1 54 147.0 Tm
+(scripts/build-macos-app.sh, scripts/verify-macos-bundle.sh.) Tj
+/F1 9 Tf
+1 0 0 1 54 134.0 Tm
+(- Current capability evidence: docs/capabilities/cli-rpc-to-gui.json, generated by) Tj
+/F1 9 Tf
+1 0 0 1 54 121.0 Tm
+(scripts/generate-capability-matrix.mjs from the RPC, Host Contract, and RuntimeSupervisor) Tj
+/F1 9 Tf
+1 0 0 1 54 108.0 Tm
+(sources.) Tj
+ET
+Q
+BT
+/F1 8 Tf
+1 0 0 1 54 30 Tm
+(Jarvis Code Desktop - page 3/4) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Length 574 >>
+stream
+q
+BT
+/F1 11 Tf
+1 0 0 1 54 742.0 Tm
+(APPENDIX: WORKTREE SNAPSHOT) Tj
+/F1 9 Tf
+1 0 0 1 54 717.0 Tm
+(Git status captured while generating this report:) Tj
+/F1 9 Tf
+1 0 0 1 54 704.0 Tm
+(-  M JARVIS.md) Tj
+/F1 9 Tf
+1 0 0 1 54 691.0 Tm
+(- ?? .jarvis-map/) Tj
+/F1 9 Tf
+1 0 0 1 54 678.0 Tm
+(- ?? .superpowers/) Tj
+/F1 9 Tf
+1 0 0 1 54 665.0 Tm
+(This report is a point-in-time analysis. Regenerate it after integration or a major) Tj
+/F1 9 Tf
+1 0 0 1 54 652.0 Tm
+(verification gate with: npm run report:pdf.) Tj
+ET
+Q
+BT
+/F1 8 Tf
+1 0 0 1 54 30 Tm
+(Jarvis Code Desktop - page 4/4) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Pages /Kids [7 0 R 8 0 R 9 0 R 10 0 R] /Count 4 >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000005134 00000 n 
+0000010043 00000 n 
+0000014757 00000 n 
+0000015382 00000 n 
+0000015458 00000 n 
+0000015584 00000 n 
+0000015710 00000 n 
+0000015836 00000 n 
+0000015963 00000 n 
+trailer
+<< /Size 12 /Root 11 0 R >>
+startxref
+16013
+%%EOF
