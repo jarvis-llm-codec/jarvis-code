@@ -1,0 +1,5 @@
+/* Keep the pinned Astryx CSS baseline behind the local design-system seam. */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "./tokens/jarvis-tokens.css";

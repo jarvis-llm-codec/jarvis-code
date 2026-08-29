@@ -1,0 +1,109 @@
+/*
+ * Jarvis semantic tokens.
+ *
+ * These are NOT a second theme engine — every value aliases an Astryx neutral
+ * token (`--color-*` from @astryxdesign/theme-neutral). Product layout CSS
+ * references these `--jc-*` names so component code never hard-codes a hex, and
+ * an Astryx theme change flows through automatically. Only geometry tokens
+ * (radius, the icon-stroke width) and status-alpha surfaces that Astryx does
+ * not expose directly are defined here.
+ *
+ * Load order (see astryx.css): reset → core → neutral theme → THIS FILE.
+ */
+
+.jarvis-theme-root {
+  /* Surfaces — alias Astryx background tokens */
+  --jc-bg-body: var(--color-background-body);
+  --jc-bg-surface: var(--color-background-surface);
+  --jc-bg-card: var(--color-background-card);
+  --jc-bg-muted: var(--color-background-muted);
+
+  /* Text — alias Astryx text tokens */
+  --jc-text: var(--color-text-primary);
+  --jc-text-secondary: var(--color-text-secondary);
+  --jc-text-disabled: var(--color-text-disabled);
+
+  /* Accent is the neutral near-white/near-black Astryx accent, NOT a brand color */
+  --jc-accent: var(--color-accent);
+  --jc-on-accent: var(--color-on-accent);
+
+  /* Borders + overlays */
+  --jc-border: var(--color-border);
+  --jc-border-emphasized: var(--color-border-emphasized);
+  --jc-wash: var(--color-neutral);
+  --jc-overlay-hover: var(--color-overlay-hover);
+  --jc-overlay-pressed: var(--color-overlay-pressed);
+
+  /* Status — text/icon stop + hue-tinted alpha surface (Astryx dark rubric) */
+  --jc-status-ready-text: var(--color-text-green);
+  --jc-status-ready-surface: var(--color-background-green);
+  --jc-status-busy-text: var(--color-text-blue);
+  --jc-status-busy-surface: var(--color-background-blue);
+  --jc-status-warn-text: var(--color-text-yellow);
+  --jc-status-warn-surface: var(--color-background-yellow);
+  --jc-status-error-text: var(--color-text-red);
+  --jc-status-error-surface: var(--color-background-red);
+  --jc-status-attention-text: var(--color-text-orange);
+  --jc-status-attention-surface: var(--color-background-orange);
+  --jc-status-attention-border: var(--color-border-orange);
+
+  /* Geometry — Jarvis-owned, not in the Astryx palette.
+     Tightened (T2): smaller curvature reads as a precision tool, not a toy.
+     radius-full stays for avatars + status dots only; tabs/chips use md. */
+  --jc-radius-sm: 4px;
+  --jc-radius-md: 6px;
+  --jc-radius-lg: 8px;
+  --jc-radius-full: 999px;
+  --jc-icon-stroke: 1.6px;
+
+  /* Spacing scale — single 4px grid. Product CSS references these instead of raw
+     px so every gap/pad snaps to the same rhythm (kills the literal drift). */
+  --jc-space-1: 4px;
+  --jc-space-2: 8px;
+  --jc-space-3: 12px;
+  --jc-space-4: 16px;
+  --jc-space-5: 20px;
+  --jc-space-6: 24px;
+
+  /* Type scale — a named 6-step ladder. Values map the existing sizes onto a
+     deliberate scale (11/12/13/14/17/24) so font-size is chosen from a set,
+     not invented per rule. Line-heights pair with each step. */
+  --jc-fs-xs: 11px;
+  --jc-fs-sm: 12px;
+  --jc-fs-base: 13px;
+  --jc-fs-md: 14px;
+  --jc-fs-lg: 17px;
+  --jc-fs-xl: 24px;
+  --jc-lh-tight: 1.25;
+  --jc-lh-normal: 1.45;
+
+  /* Motion — one transition duration for hover/press across the product. */
+  --jc-transition: 120ms ease;
+
+  /* Typography families come from the Astryx neutral theme (Figtree / ui-monospace).
+     Reference the mono family explicitly for paths/commands/ids. */
+  --jc-font-mono: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", monospace;
+
+  color: var(--jc-text);
+  background: var(--jc-bg-body);
+}
+
+/* Visible focus for every interactive element in the product tree. Color never
+   carries state alone — focus is a ring, not a tint. */
+.jarvis-theme-root :focus-visible {
+  outline: 2px solid var(--color-text-blue, #9eb7ff);
+  outline-offset: 2px;
+  border-radius: var(--jc-radius-sm);
+}
+
+/* Reduced-motion: honor the OS setting across all product transitions/animations. */
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-theme-root *,
+  .jarvis-theme-root *::before,
+  .jarvis-theme-root *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

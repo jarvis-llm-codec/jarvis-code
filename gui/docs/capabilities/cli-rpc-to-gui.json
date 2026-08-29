@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 2,
+  "hostContractVersion": 10,
+  "rpcCommandCount": 29,
+  "sourceHashes": {
+    "rpc": "f70ae7e47284a6c801df059dec6c5d82604f589588b81278e8fd437accd12337",
+    "hostContract": "ce5165a776d4d0535b2b27fd1739e447c15a0a6006b86d7e4d5ec57a7d0fa0c8",
+    "runtimeSupervisor": "ec5f34b6a0097b632a57de5b754dd5cd69758addc28de1318dcae8a0f445051d"
+  },
+  "capabilities": [
+    {
+      "rpcCommand": "prompt",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.prompt"
+      ],
+      "runtimeCommands": [
+        "prompt"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "steer",
+      "status": "direct",
+      "mappingKind": "richer-equivalent",
+      "hostCommands": [
+        "runtime.prompt"
+      ],
+      "runtimeCommands": [
+        "prompt"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "follow_up",
+      "status": "direct",
+      "mappingKind": "richer-equivalent",
+      "hostCommands": [
+        "runtime.prompt"
+      ],
+      "runtimeCommands": [
+        "prompt"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "abort",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.abort"
+      ],
+      "runtimeCommands": [
+        "abort"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "new_session",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.newSession"
+      ],
+      "runtimeCommands": [
+        "new_session"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "get_state",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.settings.refresh"
+      ],
+      "runtimeCommands": [
+        "get_state"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "set_model",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.settings.setModel"
+      ],
+      "runtimeCommands": [
+        "set_model"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "cycle_model",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.settings.cycleModel"
+      ],
+      "runtimeCommands": [
+        "cycle_model"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "get_available_models",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.settings.refresh"
+      ],
+      "runtimeCommands": [
+        "get_available_models"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "set_thinking_level",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.settings.setThinkingLevel"
+      ],
+      "runtimeCommands": [
+        "set_thinking_level"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "cycle_thinking_level",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.settings.cycleThinkingLevel"
+      ],
+      "runtimeCommands": [
+        "cycle_thinking_level"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "set_steering_mode",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.queue.setSteeringMode"
+      ],
+      "runtimeCommands": [
+        "set_steering_mode"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "set_follow_up_mode",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.queue.setFollowUpMode"
+      ],
+      "runtimeCommands": [
+        "set_follow_up_mode"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "compact",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.compact"
+      ],
+      "runtimeCommands": [
+        "compact"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "set_auto_compaction",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.compaction.setAuto"
+      ],
+      "runtimeCommands": [
+        "set_auto_compaction"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "set_auto_retry",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.retry.setAuto"
+      ],
+      "runtimeCommands": [
+        "set_auto_retry"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "abort_retry",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.retry.abort"
+      ],
+      "runtimeCommands": [
+        "abort_retry"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "bash",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.bash"
+      ],
+      "runtimeCommands": [
+        "bash"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "abort_bash",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.bash.abort"
+      ],
+      "runtimeCommands": [
+        "abort_bash"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "get_session_stats",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.stats.refresh"
+      ],
+      "runtimeCommands": [
+        "get_session_stats"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "export_html",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.exportHtml"
+      ],
+      "runtimeCommands": [
+        "export_html"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "switch_session",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.start"
+      ],
+      "runtimeCommands": [
+        "switch_session"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "fork",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.fork"
+      ],
+      "runtimeCommands": [
+        "fork"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "clone",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.clone"
+      ],
+      "runtimeCommands": [
+        "clone"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "get_fork_messages",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.forkMessages"
+      ],
+      "runtimeCommands": [
+        "get_fork_messages"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "get_last_assistant_text",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.lastAssistantText.refresh"
+      ],
+      "runtimeCommands": [
+        "get_last_assistant_text"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "set_session_name",
+      "status": "direct",
+      "mappingKind": "richer-equivalent",
+      "hostCommands": [
+        "runtime.prompt"
+      ],
+      "runtimeCommands": [
+        "set_session_name"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "get_messages",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.start"
+      ],
+      "runtimeCommands": [
+        "get_messages"
+      ],
+      "runtimeEvidence": true
+    },
+    {
+      "rpcCommand": "get_commands",
+      "status": "direct",
+      "mappingKind": "exact",
+      "hostCommands": [
+        "runtime.commands.refresh"
+      ],
+      "runtimeCommands": [
+        "get_commands"
+      ],
+      "runtimeEvidence": true
+    }
+  ]
+}
